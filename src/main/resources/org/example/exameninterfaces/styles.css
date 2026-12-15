@@ -1,0 +1,72 @@
+/* Guía de estilo AutoPlus: una sola familia sans-serif, negro y grises, alto contraste. */
+.root {
+    -fx-font-family: "Segoe UI", "Helvetica Neue", "System";
+    -fx-font-size: 14px;
+    -fx-accent: #141414;
+    -fx-focus-color: #141414;
+    -fx-faint-focus-color: transparent;
+}
+
+/* Margen lateral negro con logo y navegación */
+.lateral { -fx-background-color: #111111; -fx-padding: 22 14 22 14; }
+.nav-btn {
+    -fx-background-color: transparent;
+    -fx-text-fill: #aaaaaa;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 11 14 11 14;
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+}
+.nav-btn:hover { -fx-background-color: #222222; -fx-text-fill: white; }
+.nav-btn.activo, .nav-btn.activo:hover {
+    -fx-background-color: white;
+    -fx-text-fill: #111111;
+    -fx-font-weight: bold;
+}
+
+/* Contenido en blanco */
+.contenido, .vista, .dialogo { -fx-background-color: white; }
+.vista { -fx-padding: 28; }
+.dialogo { -fx-padding: 22; }
+
+.titulo { -fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #141414; }
+.subtitulo, .etiqueta { -fx-text-fill: #6a6a68; }
+.ayuda { -fx-text-fill: #6a6a68; -fx-font-size: 12px; }
+.seccion { -fx-font-size: 18px; -fx-font-weight: bold; -fx-padding: 14 0 0 0; }
+.error { -fx-text-fill: #b3261e; -fx-font-size: 12px; -fx-min-height: 16; }
+.matricula-grande { -fx-font-size: 22px; -fx-font-weight: bold; }
+.contador { -fx-font-size: 36px; -fx-font-weight: bold; }
+.total { -fx-font-weight: bold; }
+.barra-estado { -fx-background-color: #f2f2f0; -fx-padding: 8 12 8 12; -fx-background-radius: 6; }
+
+/* Botones y enlaces */
+.primario {
+    -fx-background-color: #141414;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 6;
+    -fx-padding: 9 16 9 16;
+    -fx-cursor: hand;
+}
+.primario:hover { -fx-background-color: #333333; }
+.primario:disabled { -fx-opacity: 0.35; }
+.hyperlink, .hyperlink:visited { -fx-text-fill: #141414; -fx-border-color: transparent; }
+.hyperlink.peligro, .hyperlink.peligro:visited { -fx-text-fill: #b3261e; }
+
+/* Tablas simples: sin marco, solo líneas finas */
+.table-view { -fx-background-color: transparent; -fx-padding: 0; }
+.table-view:focused { -fx-background-color: transparent; }
+.table-view .column-header-background { -fx-background-color: white; }
+.table-view .column-header, .table-view .filler {
+    -fx-background-color: white;
+    -fx-border-color: transparent transparent #d9d9d6 transparent;
+    -fx-size: 40;
+}
+.table-view .column-header .label { -fx-text-fill: #6a6a68; -fx-font-weight: normal; -fx-alignment: CENTER_LEFT; }
+.table-row-cell, .table-row-cell:odd { -fx-background-color: white; -fx-table-cell-border-color: #d9d9d6; -fx-cell-size: 44; }
+.table-row-cell:filled:hover { -fx-background-color: #f6f6f4; }
+.table-row-cell:filled:selected { -fx-background-color: #eeeeec; }
+.table-row-cell:filled:selected .table-cell { -fx-text-fill: #141414; }
+.table-cell { -fx-alignment: CENTER_LEFT; -fx-text-fill: #141414; }
+.col-matricula .table-cell, .table-cell.col-matricula { -fx-font-weight: bold; }
+.col-importe .table-cell, .table-cell.col-importe { -fx-alignment: CENTER_RIGHT; }
