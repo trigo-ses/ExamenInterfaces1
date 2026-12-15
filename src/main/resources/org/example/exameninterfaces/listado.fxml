@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="org.example.exameninterfaces.controller.ListadoController" spacing="14" styleClass="vista">
+    <Label text="Listado de vehículos" styleClass="titulo"/>
+    <Label fx:id="subtitulo" styleClass="subtitulo"/>
+    <HBox spacing="10">
+        <TextField fx:id="buscar" promptText="Buscar por matrícula, propietario o tipo" HBox.hgrow="ALWAYS"/>
+        <Button text="Crear vehículo" styleClass="primario" onAction="#crear"/>
+    </HBox>
+    <TableView fx:id="tabla" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colMatricula" text="Matrícula" styleClass="col-matricula"/>
+            <TableColumn fx:id="colTipo" text="Tipo"/>
+            <TableColumn fx:id="colFecha" text="Matriculación"/>
+            <TableColumn fx:id="colPropietario" text="Propietario"/>
+            <TableColumn fx:id="colTelefono" text="Teléfono"/>
+            <TableColumn fx:id="colReparaciones" text="Reparaciones"/>
+            <TableColumn fx:id="colAcciones" text="" sortable="false" minWidth="150"/>
+        </columns>
+    </TableView>
+    <HBox fx:id="barraEstado" styleClass="barra-estado" spacing="12" alignment="CENTER_LEFT" visible="false">
+        <Label fx:id="lblEstado"/>
+        <Hyperlink fx:id="lnkDeshacer" text="Deshacer" onAction="#deshacer"/>
+    </HBox>
+</VBox>
