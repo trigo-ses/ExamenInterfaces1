@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="org.example.exameninterfaces.controller.AltaController" spacing="14" styleClass="vista">
+    <Label text="Alta de vehículo" styleClass="titulo"/>
+    <Label text="Los campos con * son obligatorios." styleClass="subtitulo"/>
+
+    <GridPane hgap="24" vgap="10">
+        <columnConstraints>
+            <ColumnConstraints percentWidth="50"/>
+            <ColumnConstraints percentWidth="50"/>
+        </columnConstraints>
+        <VBox spacing="4" GridPane.columnIndex="0" GridPane.rowIndex="0">
+            <Label text="Matrícula *" styleClass="etiqueta"/>
+            <TextField fx:id="fMatricula" promptText="1234ABC"/>
+            <Label fx:id="errMatricula" styleClass="error"/>
+        </VBox>
+        <VBox spacing="4" GridPane.columnIndex="1" GridPane.rowIndex="0">
+            <Label text="Tipo *" styleClass="etiqueta"/>
+            <ChoiceBox fx:id="fTipo" maxWidth="Infinity"/>
+            <Label styleClass="error"/>
+        </VBox>
+        <VBox spacing="4" GridPane.columnIndex="0" GridPane.rowIndex="1">
+            <Label text="Fecha de matriculación" styleClass="etiqueta"/>
+            <DatePicker fx:id="fFecha" maxWidth="Infinity"/>
+            <Label styleClass="error"/>
+        </VBox>
+        <VBox spacing="4" GridPane.columnIndex="1" GridPane.rowIndex="1">
+            <Label text="Propietario *" styleClass="etiqueta"/>
+            <TextField fx:id="fPropietario" promptText="Nombre y apellidos"/>
+            <Label styleClass="error"/>
+        </VBox>
+        <VBox spacing="4" GridPane.columnIndex="0" GridPane.rowIndex="2">
+            <Label text="Teléfono" styleClass="etiqueta"/>
+            <TextField fx:id="fTelefono" promptText="Solo números"/>
+            <Label styleClass="error"/>
+        </VBox>
+    </GridPane>
+
+    <HBox spacing="10" alignment="CENTER_RIGHT">
+        <Label fx:id="lblAyuda" styleClass="ayuda" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+        <Hyperlink text="Cancelar" onAction="#cancelar"/>
+        <Button fx:id="btnAlta" text="Dar de alta" styleClass="primario" defaultButton="true" onAction="#guardar"/>
+    </HBox>
+
+    <Label text="Buscar vehículos" styleClass="seccion"/>
+    <TextField fx:id="buscarAlta" promptText="Comprueba si ya existe una matrícula"/>
+    <TableView fx:id="tablaBusqueda" prefHeight="180" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="bMatricula" text="Matrícula" styleClass="col-matricula"/>
+            <TableColumn fx:id="bTipo" text="Tipo"/>
+            <TableColumn fx:id="bPropietario" text="Propietario"/>
+            <TableColumn fx:id="bAcciones" text="" sortable="false"/>
+        </columns>
+    </TableView>
+</VBox>
