@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="org.example.exameninterfaces.controller.FichaController" spacing="14" styleClass="vista">
+    <Label text="Ficha de vehículo" styleClass="titulo"/>
+    <Label fx:id="subtitulo" styleClass="subtitulo"/>
+    <ChoiceBox fx:id="selector" prefWidth="260"/>
+
+    <VBox fx:id="panel" spacing="16" visible="false" VBox.vgrow="ALWAYS">
+        <HBox spacing="20">
+            <VBox spacing="10" HBox.hgrow="ALWAYS">
+                <Label fx:id="matricula" styleClass="matricula-grande"/>
+                <GridPane hgap="18" vgap="6">
+                    <Label text="Tipo" styleClass="etiqueta" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                    <Label fx:id="datTipo" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                    <Label text="Matriculación" styleClass="etiqueta" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                    <Label fx:id="datFecha" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                    <Label text="Propietario" styleClass="etiqueta" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                    <Label fx:id="datPropietario" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+                    <Label text="Teléfono" styleClass="etiqueta" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+                    <Label fx:id="datTelefono" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+                </GridPane>
+            </VBox>
+            <VBox alignment="TOP_RIGHT" spacing="4">
+                <Label fx:id="contador" styleClass="contador"/>
+                <Label text="reparaciones" styleClass="subtitulo"/>
+            </VBox>
+        </HBox>
+
+        <HBox spacing="12" alignment="CENTER_LEFT">
+            <Button fx:id="btnVerFicha" styleClass="primario" onAction="#alternarFicha"/>
+            <Hyperlink text="Nueva reparación" onAction="#nuevaReparacion"/>
+        </HBox>
+
+        <VBox fx:id="historial" spacing="8" visible="false" VBox.vgrow="ALWAYS">
+            <TableView fx:id="tablaReps" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colFecha" text="Fecha"/>
+                    <TableColumn fx:id="colMotivo" text="Motivo"/>
+                    <TableColumn fx:id="colImporte" text="Importe" styleClass="col-importe"/>
+                </columns>
+            </TableView>
+            <HBox spacing="12" alignment="CENTER_RIGHT">
+                <Label text="Total" styleClass="etiqueta"/>
+                <Label fx:id="total" styleClass="total"/>
+            </HBox>
+        </VBox>
+    </VBox>
+</VBox>
