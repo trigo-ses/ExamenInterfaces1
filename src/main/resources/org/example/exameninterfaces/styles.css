@@ -1,26 +1,33 @@
-/* Guía de estilo AutoPlus: una sola familia sans-serif, negro y grises, alto contraste. */
+/* Guía de estilo AutoPlus: una sola familia sans-serif, azul corporativo, amarillo para lo destacado,
+   blanco y grises neutros. Paleta:
+     azul     #1F3A5F  cabeceras y botones principales
+     amarillo #F5B700  acciones destacadas y elementos seleccionados
+     grises   #1C2430 texto · #5F6B7A texto secundario · #D5DAE1 líneas · #F3F5F8 fondos suaves */
 .root {
     -fx-font-family: "Segoe UI", "Helvetica Neue", "System";
     -fx-font-size: 14px;
-    -fx-accent: #141414;
-    -fx-focus-color: #141414;
+    -fx-accent: #1F3A5F;
+    -fx-focus-color: #1F3A5F;
     -fx-faint-focus-color: transparent;
+    -fx-selection-bar: #F5B700;
+    -fx-selection-bar-non-focused: #F5B700;
+    -fx-selection-bar-text: #1F3A5F;
 }
 
-/* Margen lateral negro con logo y navegación */
-.lateral { -fx-background-color: #111111; -fx-padding: 22 14 22 14; }
+/* Margen lateral azul con logo y navegación */
+.lateral { -fx-background-color: #1F3A5F; -fx-padding: 22 14 22 14; }
 .nav-btn {
     -fx-background-color: transparent;
-    -fx-text-fill: #aaaaaa;
+    -fx-text-fill: rgba(255, 255, 255, 0.78);
     -fx-alignment: CENTER_LEFT;
     -fx-padding: 11 14 11 14;
     -fx-background-radius: 6;
     -fx-cursor: hand;
 }
-.nav-btn:hover { -fx-background-color: #222222; -fx-text-fill: white; }
+.nav-btn:hover { -fx-background-color: rgba(255, 255, 255, 0.14); -fx-text-fill: white; }
 .nav-btn.activo, .nav-btn.activo:hover {
-    -fx-background-color: white;
-    -fx-text-fill: #111111;
+    -fx-background-color: #F5B700;
+    -fx-text-fill: #1F3A5F;
     -fx-font-weight: bold;
 }
 
@@ -29,44 +36,61 @@
 .vista { -fx-padding: 28; }
 .dialogo { -fx-padding: 22; }
 
-.titulo { -fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #141414; }
-.subtitulo, .etiqueta { -fx-text-fill: #6a6a68; }
-.ayuda { -fx-text-fill: #6a6a68; -fx-font-size: 12px; }
-.seccion { -fx-font-size: 18px; -fx-font-weight: bold; -fx-padding: 14 0 0 0; }
+.titulo { -fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #1F3A5F; }
+.subtitulo, .etiqueta { -fx-text-fill: #5F6B7A; }
+.ayuda { -fx-text-fill: #5F6B7A; -fx-font-size: 12px; }
+.seccion { -fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #1F3A5F; -fx-padding: 14 0 0 0; }
 .error { -fx-text-fill: #b3261e; -fx-font-size: 12px; -fx-min-height: 16; }
-.matricula-grande { -fx-font-size: 22px; -fx-font-weight: bold; }
-.contador { -fx-font-size: 36px; -fx-font-weight: bold; }
+.matricula-grande { -fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #1C2430; }
+.contador { -fx-font-size: 36px; -fx-font-weight: bold; -fx-text-fill: #1F3A5F; }
 .total { -fx-font-weight: bold; }
-.barra-estado { -fx-background-color: #f2f2f0; -fx-padding: 8 12 8 12; -fx-background-radius: 6; }
+.barra-estado { -fx-background-color: #F3F5F8; -fx-padding: 8 12 8 12; -fx-background-radius: 6; }
 
 /* Botones y enlaces */
 .primario {
-    -fx-background-color: #141414;
+    -fx-background-color: #1F3A5F;
     -fx-text-fill: white;
     -fx-font-weight: bold;
     -fx-background-radius: 6;
     -fx-padding: 9 16 9 16;
     -fx-cursor: hand;
 }
-.primario:hover { -fx-background-color: #333333; }
+.primario:hover { -fx-opacity: 0.88; }
 .primario:disabled { -fx-opacity: 0.35; }
-.hyperlink, .hyperlink:visited { -fx-text-fill: #141414; -fx-border-color: transparent; }
+.hyperlink, .hyperlink:visited { -fx-text-fill: #1F3A5F; -fx-border-color: transparent; }
 .hyperlink.peligro, .hyperlink.peligro:visited { -fx-text-fill: #b3261e; }
 
-/* Tablas simples: sin marco, solo líneas finas */
+/* Acción destacada: "Deshacer" en la barra de estado */
+.barra-estado .hyperlink, .barra-estado .hyperlink:visited {
+    -fx-background-color: #F5B700;
+    -fx-text-fill: #1F3A5F;
+    -fx-font-weight: bold;
+    -fx-background-radius: 6;
+    -fx-padding: 4 12 4 12;
+}
+
+/* Elemento seleccionado en menús desplegables (ChoiceBox, DatePicker) */
+.menu-item:focused { -fx-background-color: #F5B700; }
+.menu-item:focused .label { -fx-text-fill: #1F3A5F; }
+
+/* Tablas: cabecera azul, líneas finas y fila seleccionada en amarillo */
 .table-view { -fx-background-color: transparent; -fx-padding: 0; }
 .table-view:focused { -fx-background-color: transparent; }
-.table-view .column-header-background { -fx-background-color: white; }
+.table-view .column-header-background { -fx-background-color: #1F3A5F; }
 .table-view .column-header, .table-view .filler {
-    -fx-background-color: white;
-    -fx-border-color: transparent transparent #d9d9d6 transparent;
+    -fx-background-color: #1F3A5F;
+    -fx-border-color: transparent transparent #1F3A5F transparent;
     -fx-size: 40;
 }
-.table-view .column-header .label { -fx-text-fill: #6a6a68; -fx-font-weight: normal; -fx-alignment: CENTER_LEFT; }
-.table-row-cell, .table-row-cell:odd { -fx-background-color: white; -fx-table-cell-border-color: #d9d9d6; -fx-cell-size: 44; }
-.table-row-cell:filled:hover { -fx-background-color: #f6f6f4; }
-.table-row-cell:filled:selected { -fx-background-color: #eeeeec; }
-.table-row-cell:filled:selected .table-cell { -fx-text-fill: #141414; }
-.table-cell { -fx-alignment: CENTER_LEFT; -fx-text-fill: #141414; }
+.table-view .column-header .label { -fx-text-fill: white; -fx-font-weight: bold; -fx-alignment: CENTER_LEFT; }
+.table-view .column-header .arrow { -fx-background-color: white; }
+.table-row-cell, .table-row-cell:odd { -fx-background-color: white; -fx-table-cell-border-color: #D5DAE1; -fx-cell-size: 44; }
+.table-row-cell:filled:hover { -fx-background-color: #F3F5F8; }
+.table-row-cell:filled:selected,
+.table-view:focused .table-row-cell:filled:selected { -fx-background-color: #F5B700; -fx-table-cell-border-color: #F5B700; }
+.table-row-cell:filled:selected .table-cell { -fx-text-fill: #1F3A5F; }
+.table-row-cell:filled:selected .hyperlink.peligro,
+.table-row-cell:filled:selected .hyperlink.peligro:visited { -fx-text-fill: #8c1a12; }
+.table-cell { -fx-alignment: CENTER_LEFT; -fx-text-fill: #1C2430; }
 .col-matricula .table-cell, .table-cell.col-matricula { -fx-font-weight: bold; }
 .col-importe .table-cell, .table-cell.col-importe { -fx-alignment: CENTER_RIGHT; }
