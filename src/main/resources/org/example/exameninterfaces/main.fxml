@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="org.example.exameninterfaces.controller.MainController" styleClass="raiz-app">
+    <left>
+        <VBox styleClass="lateral" prefWidth="230" minWidth="230" spacing="26">
+            <ImageView fitWidth="190" preserveRatio="true" smooth="true">
+                <image><Image url="@logo.png"/></image>
+            </ImageView>
+            <VBox spacing="4">
+                <Button fx:id="btnListado" text="Listado" styleClass="nav-btn" maxWidth="Infinity" onAction="#irListado">
+                    <tooltip><Tooltip text="Listado de vehículos (Ctrl+1)"/></tooltip>
+                </Button>
+                <Button fx:id="btnAlta" text="Alta" styleClass="nav-btn" maxWidth="Infinity" onAction="#irAlta">
+                    <tooltip><Tooltip text="Alta de vehículo (Ctrl+2 o Ctrl+N)"/></tooltip>
+                </Button>
+                <Button fx:id="btnFicha" text="Ficha" styleClass="nav-btn" maxWidth="Infinity" onAction="#irFicha">
+                    <tooltip><Tooltip text="Ficha de vehículo (Ctrl+3)"/></tooltip>
+                </Button>
+            </VBox>
+        </VBox>
+    </left>
+    <center>
+        <StackPane fx:id="contenido" styleClass="contenido"/>
+    </center>
+</BorderPane>
